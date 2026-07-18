@@ -112,7 +112,7 @@ The test suite covers mission state, action budgets, memory behavior, continuity
 - It requires a user-installed, authenticated Codex CLI; it does not bundle a model or API key.
 - The folder picker intentionally stays within the current user's home directory.
 - The UI is tested through module tests and syntax checks; it does not yet have automated browser end-to-end tests.
-- The project currently publishes from a repository named `orion-memory`; rename or mirror it to an `agent-p` repository before the final Build Week submission if the repository name must match the project name.
+- The public repository is `shoobb/agent-p`; the ORION-only submission remains separate at `shoobb/orion-memory`.
 
 ## How Codex & GPT-5.6 were used
 
