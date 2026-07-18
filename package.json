@@ -1,0 +1,12 @@
+{
+  "name": "agent-p",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "bin": { "orion": "bin/orion.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/orion.js && node --check src/cli.js && node --check src/codex-client.js && node --check src/projects.js && node --check src/project-context.js && node --check src/activity.js && node --check src/organic/text.js && node --check src/organic/store.js && node --check src/organic/engine.js && node --check src/organic/index.js && node --check src/heart/store.js && node --check src/heart/core.js && node --check src/heart/index.js && node --check src/awakening/charter.js && node --check src/awakening/core.js && node --check src/understanding/store.js && node --check src/understanding/core.js && node --check src/understanding/index.js && node --check src/impact/store.js && node --check src/impact/core.js && node --check src/impact/index.js && node --check src/autonomy/store.js && node --check src/autonomy/core.js && node --check src/autonomy/index.js && node --check src/predictions/store.js && node --check src/predictions/core.js && node --check src/predictions/index.js && node --check src/continuity/core.js && node --check src/continuity/index.js && node --check src/agent/core.js && node --check src/tutoring/store.js && node --check src/tutoring/core.js && node --check src/tutoring/index.js && node --check src/ui-server.js && node --check src/p-ui-server.js && node --check public/app.js && node --check public-p/app.js"
+  },
+  "engines": { "node": ">=18" }
+}

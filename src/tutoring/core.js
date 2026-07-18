@@ -1,0 +1,12 @@
+import { randomUUID } from "node:crypto";
+const scopes=new Set(["task","domain","project","general"]); const clean=(value,limit=4000)=>String(value??"").trim().slice(0,limit);
+export class TutoringCore {
+  constructor(store){this.store=store;}
+  isFeedback(text){return /(tu as merd[eé]|t'as merd[eé]|c['’]est faux|pas ce que je voulais|mauvaise m[eé]thode|\berreur\b|tu t['’]es tromp[eé])/i.test(String(text));}
+  async signal({feedback,source="conversation",cwd=""}){const value=clean(feedback);if(!value)throw new Error("retour vide");return this.store.update({type:"tutoring.feedback-signaled"},state=>{const item={id:randomUUID(),feedback:value,source:clean(source,100),cwd:clean(cwd,1000),status:"awaiting-lesson",createdAt:new Date().toISOString()};state.feedback.push(item);return item;});}
+  async propose({feedback,expected,lesson,scope="domain",domain="",provenance="user-tutoring"}){if(!clean(feedback)||!clean(lesson))throw new Error("retour et leçon requis");if(!scopes.has(scope))throw new Error("portée invalide");return this.store.update({type:"tutoring.lesson-proposed"},state=>{const now=new Date().toISOString();const item={id:randomUUID(),feedback:clean(feedback),expected:clean(expected),lesson:clean(lesson),scope,domain:clean(domain,120),provenance:clean(provenance,120),status:"pending",createdAt:now,updatedAt:now,uses:0,outcomes:[]};state.lessons.push(item);return item;});}
+  async resolve(id,decision){if(!["accept","reject"].includes(decision))throw new Error("décision invalide");return this.store.update({type:`tutoring.lesson-${decision}ed`,lessonId:id},state=>{const item=state.lessons.find(lesson=>lesson.id===id);if(!item)throw new Error("leçon introuvable");item.status=decision==="accept"?"active":"rejected";item.updatedAt=new Date().toISOString();return item;});}
+  async lessons({status="active",limit=12}={}){const state=await this.store.load();return state.lessons.filter(item=>item.status===status).slice(-limit).reverse();}
+  async stats(){const state=await this.store.load();return{feedback:state.feedback.length,lessons:state.lessons.length,active:state.lessons.filter(item=>item.status==="active").length,pending:state.lessons.filter(item=>item.status==="pending").length};}
+  feedbackInstruction(){return "MODE TUTORAT DÉCLENCHÉ : arrête toute nouvelle action. Reconnais le retour sans inventer sa cause, puis demande quel résultat était attendu et quelle correction l’utilisateur souhaite enseigner. Propose ensuite une leçon et sa portée, mais ne l’inscris pas comme règle validée sans accord explicite.";}
+}

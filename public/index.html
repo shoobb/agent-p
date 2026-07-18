@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORION — Codex augmenté</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/face-gags.css">
+  <link rel="stylesheet" href="/thought-stream.css">
+  <link rel="stylesheet" href="/thought-calligraphy.css">
+</head>
+<body>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="app">
+    <aside>
+      <div class="brand"><div class="orb">O</div><div><strong>ORION</strong><small>CODEX AUGMENTÉ</small></div></div>
+      <button id="new-chat" class="new">＋ NOUVELLE SESSION</button>
+      <nav>
+        <button class="nav active">◈ Conversation</button>
+        <button id="memory-toggle" class="nav">◎ Mémoire</button>
+        <button id="heart-toggle" class="nav">♥ Cœur</button>
+      </nav>
+      <section class="orion-face" id="orion-face" data-mood="idle">
+        <div class="thought-symbols" id="thought-symbols">0 · 1 · ⌁</div>
+        <svg viewBox="0 0 220 245" aria-label="Visage numérique de Clairfil"><path class="f-head" d="M52 66Q65 20 110 18Q155 20 168 66L162 164Q150 217 110 230Q70 217 58 164Z"/><path class="f-brow l" d="M69 92Q85 83 101 94"/><path class="f-brow r" d="M119 94Q135 83 151 92"/><path class="f-eye l" d="M70 108Q86 98 102 109Q86 119 70 108Z"/><path class="f-eye r" d="M118 109Q134 98 150 108Q134 119 118 109Z"/><path class="f-nose" d="M110 111L104 151L116 156"/><path class="f-mouth" d="M81 183Q110 192 139 183"/><path class="f-wire" d="M61 64L38 91L44 157L59 170M159 64L182 91L176 157L161 170"/></svg>
+        <div class="face-aura"></div><span class="pixel-bug" id="pixel-bug" aria-hidden="true">⌁</span><div class="code-sneeze" id="code-sneeze" aria-hidden="true"></div><b id="face-label">PRÉSENT</b><small id="face-detail">Je suis à l’écoute</small>
+      </section>
+      <section class="thought-stream"><p id="thought-translation">Le courant symbolique s’éveille…</p><small>ATTITUDE <b id="thought-attitude">PRÉSENT</b></small></section>
+      <div class="system-card">
+        <span class="pulse"></span><strong id="wake-label">Éveil en cours…</strong>
+        <small id="thread-label">Nouvelle conversation</small>
+      </div>
+      <footer>ORION v0.2<br>LOCAL · PRIVÉ · PERSISTANT</footer>
+    </aside>
+
+    <main>
+      <header>
+        <div><span class="eyebrow">// INTERFACE NEURONALE</span><h1>Conversation</h1></div>
+        <div id="activity"><i></i> PRÊT</div>
+      </header>
+
+      <section id="chat" aria-live="polite">
+        <div class="welcome">
+          <div class="glyph">◉</div>
+          <h2>Bonjour, partenaire.</h2>
+          <p>ORION a chargé ta mémoire. Que construisons-nous aujourd’hui&nbsp;?</p>
+        </div>
+      </section>
+
+      <div class="scroll-controls" aria-label="Navigation dans la conversation">
+        <button id="scroll-top" title="Revenir en haut">↑</button>
+        <button id="scroll-bottom" title="Revenir au dernier message">↓</button>
+      </div>
+
+      <section id="memory" class="drawer hidden">
+        <div class="drawer-head"><strong id="drawer-title">// MÉMOIRE ACTIVE</strong><button id="memory-close">×</button></div>
+        <div id="memory-health"></div>
+        <pre id="context">Chargement…</pre>
+      </section>
+
+      <section class="composer">
+        <textarea id="prompt" rows="1" placeholder="Transmettre une instruction à Codex…" autofocus></textarea>
+        <button id="send" title="Envoyer">➤</button>
+        <div class="hint">Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne</div>
+      </section>
+    </main>
+  </div>
+
+  <template id="approval-template">
+    <article class="approval">
+      <span>⚠ AUTORISATION REQUISE</span>
+      <p></p>
+      <div><button data-decision="decline">REFUSER</button><button class="allow" data-decision="accept">AUTORISER</button></div>
+    </article>
+  </template>
+  <script src="/app.js"></script>
+</body>
+</html>

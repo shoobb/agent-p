@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P — Agent ORION</title>
+  <link rel="icon" href="/p.svg">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/face-v2.css">
+</head>
+<body>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><img src="/p.svg" alt=""><div><strong>P</strong><small>RÉSEAU AGENT · ORION</small></div></div>
+      <div class="status"><span id="status-dot"></span><b id="status-label">PRÊT</b><small id="scope-label">LOCAL · SUPERVISÉ</small></div>
+      <button id="new-chat" class="ghost">NOUVELLE SESSION</button>
+    </header>
+
+    <main>
+      <aside class="identity-panel">
+        <section class="face-card" id="face-card" data-mood="idle">
+          <div class="scan"></div>
+          <svg class="face" viewBox="0 0 300 340" role="img" aria-label="Visage numérique de l’agent">
+            <path class="head" d="M75 88 Q91 28 150 24 Q209 28 225 88 L218 230 Q201 302 150 319 Q99 302 82 230Z"/>
+            <path class="temple left" d="M78 102 L48 136 L60 219 L84 237"/><path class="temple right" d="M222 102 L252 136 L240 219 L216 237"/>
+            <g class="eyes"><path class="eye left" d="M96 143 Q118 128 139 144 Q118 157 96 143Z"/><path class="eye right" d="M161 144 Q182 128 204 143 Q182 157 161 144Z"/></g>
+            <path class="brow left" d="M94 123 Q117 113 138 125"/><path class="brow right" d="M162 125 Q183 113 206 123"/>
+            <path class="nose" d="M150 146 L142 205 L157 211"/>
+            <path class="mouth" d="M112 252 Q150 263 188 252"/>
+            <path class="circuit c1" d="M91 76 L121 94 L128 113"/><path class="circuit c2" d="M209 76 L179 94 L172 113"/>
+            <path class="circuit c3" d="M103 282 L126 269"/><path class="circuit c4" d="M197 282 L174 269"/>
+          </svg>
+          <div class="thought-ring"></div>
+          <div class="face-state"><span id="mood">AU REPOS</span><small id="mood-detail">En attente d’un échange ou d’une mission</small></div>
+        </section>
+
+        <section class="mission-card">
+          <div class="section-title"><span>// MISSION</span><b id="budget-view">0 / 0</b></div>
+          <p id="mission-summary">Aucune mission active.</p>
+          <div class="progress"><i id="progress"></i></div>
+          <div class="mission-actions"><button id="open-mission">ACTIVER L’AGENT</button><button id="pause" class="danger" disabled>PAUSE</button></div>
+        </section>
+      </aside>
+
+      <section class="feed-panel">
+        <div class="panel-head"><div><span>// ACTIVITÉ VÉRIFIABLE</span><h1>Le fil de P</h1></div><div class="feed-navigation"><button id="feed-left" title="Voir à gauche" aria-label="Voir à gauche">←</button><button id="feed-right" title="Voir à droite" aria-label="Voir à droite">→</button><button id="refresh" title="Actualiser">↻</button></div></div>
+        <div id="feed" class="feed" aria-live="polite">
+          <article class="feed-welcome"><div>⌁</div><h2>Le réseau est calme.</h2><p>Les actions de l’agent apparaîtront ici avec leur résultat et leur provenance.</p></article>
+        </div>
+      </section>
+
+      <section class="chat-panel">
+        <div class="panel-head"><div><span>// CANAL DIRECT</span><h1>Clairfil</h1></div><div class="online">● EN LIGNE</div></div>
+        <div id="chat" class="chat" aria-live="polite">
+          <article class="message assistant"><small>CLAIRFIL</small><p>Je suis prêt. Nous pouvons discuter ou lancer une mission supervisée.</p></article>
+        </div>
+        <div class="composer"><textarea id="prompt" rows="1" placeholder="Écris-moi…"></textarea><button id="send">➤</button><small>Entrée pour envoyer · Maj+Entrée pour aller à la ligne</small></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="mission-dialog">
+    <form method="dialog" id="mission-form">
+      <div class="dialog-head"><div><span>// NOUVELLE MISSION</span><h2>Activer le mode agent</h2></div><button id="close-mission" type="button" class="close" aria-label="Fermer">×</button></div>
+      <label>OBJECTIF<textarea id="objective" rows="4" required placeholder="Exemple : inspecte le projet, corrige les bugs et vérifie les tests."></textarea></label>
+      <div class="form-row"><label>RÉPERTOIRE<div class="directory-input"><input id="cwd" placeholder="Dossier personnel (par défaut)"><button id="browse-directories" type="button">PARCOURIR</button></div></label><label>BUDGET D’ACTIONS<input id="budget" type="number" min="1" max="100" value="12"></label></div>
+      <section id="directory-picker" class="directory-picker" hidden aria-live="polite"><div class="directory-picker-head"><b id="directory-path"></b><button id="choose-directory" type="button">CHOISIR CE DOSSIER</button></div><p id="directory-error" class="directory-error" hidden></p><div id="directory-list" class="directory-list"></div></section>
+      <fieldset><legend>ENVELOPPE DE LIBERTÉ</legend><label><input id="local-write" type="checkbox" checked> Modifier les fichiers locaux</label><label><input id="tests" type="checkbox" checked> Lancer les vérifications</label><label><input id="install" type="checkbox"> Autoriser les installations après confirmation</label><label><input id="external" type="checkbox"> Autoriser les services externes après confirmation</label></fieldset>
+      <p class="guard">Les suppressions sensibles et actions externes restent soumises à validation. Pause disponible à tout moment.</p>
+      <div class="dialog-actions"><button id="cancel-mission" type="button" class="ghost">ANNULER</button><button id="launch" value="default">LANCER LA MISSION</button></div>
+    </form>
+  </dialog>
+
+  <template id="approval-template"><article class="approval"><b>⚠ AUTORISATION REQUISE</b><p></p><div><button data-decision="decline">REFUSER</button><button data-decision="accept">AUTORISER</button></div></article></template>
+  <script src="/app.js"></script>
+</body>
+</html>

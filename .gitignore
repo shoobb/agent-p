@@ -1,0 +1,9 @@
+.orion/
+node_modules/
+memory/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+.DS_Store
